@@ -1,0 +1,17 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "동료",
+  "when": [
+    "동료?",
+    "메인동료?",
+    "서브동료?"
+  ],
+  "purpose": "close",
+  "tap": {
+    "cross": [
+      1226,
+      34
+    ]
+  }
+}

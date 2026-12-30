@@ -1,0 +1,15 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "하급 마법 부여 주머니",
+  "when": [
+    "하급마법부여주머니"
+  ],
+  "purpose": "close",
+  "tap": {
+    "cross": [
+      1226,
+      33
+    ]
+  }
+}
