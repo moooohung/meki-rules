@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/moooohung/meki-rules/main/schema/rule.schema.json",
+  "title": "MekiAgent Shared Screen Rule",
+  "description": "Schema for a single learned screen rule file under rules/ in moooohung/meki-rules.",
+  "$defs": {
+    "nonEmptyText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "\\S"
+    },
+    "tap": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": {
+            "text": { "$ref": "#/$defs/nonEmptyText" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cross"],
+          "properties": {
+            "cross": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1280
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 720
+                }
+              ],
+              "items": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema", "name", "when", "purpose", "tap"],
+      "properties": {
+        "kind": { "const": "window" },
+        "schema": { "type": "integer", "const": 1 },
+        "name": { "$ref": "#/$defs/nonEmptyText" },
+        "when": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/nonEmptyText" }
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["close", "claim"]
+        },
+        "tap": { "$ref": "#/$defs/tap" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema", "event", "button"],
+      "properties": {
+        "kind": { "const": "event_button" },
+        "schema": { "type": "integer", "const": 1 },
+        "event": { "$ref": "#/$defs/nonEmptyText" },
+        "button": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    }
+  ]
+}
