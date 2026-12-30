@@ -1,0 +1,13 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "출석 팝업",
+  "when": [
+    "출석",
+    "보상"
+  ],
+  "purpose": "claim",
+  "tap": {
+    "text": "받기"
+  }
+}

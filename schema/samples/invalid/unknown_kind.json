@@ -1,0 +1,6 @@
+{
+  "kind": "purchase",
+  "schema": 1,
+  "event": "겨울 출석",
+  "button": "보상 받기"
+}

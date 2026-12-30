@@ -1,0 +1,15 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "공지 닫기",
+  "when": [
+    "오늘 하루 보지 않기"
+  ],
+  "purpose": "close",
+  "tap": {
+    "cross": [
+      1280,
+      720
+    ]
+  }
+}

@@ -16,17 +16,60 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check schema samples
-        run: python3 scripts/validate_rules.py --check-samples
+      - name: Install jsonschema-cli 0.68.0
+        run: |
+          set -euo pipefail
+          curl -fsSL -o jsonschema-cli.tar.gz \
+            https://github.com/Stranger6667/jsonschema/releases/download/cli-v0.68.0/jsonschema-cli-x86_64-unknown-linux-musl.tar.gz
+          echo "924347321844adff42af6eca62d515ab795e7573e189b9689ca9ff6a1aa8ce29  jsonschema-cli.tar.gz" | sha256sum -c -
+          tar -xzf jsonschema-cli.tar.gz -C /usr/local/bin jsonschema-cli
+          rm -f jsonschema-cli.tar.gz
+
+      - name: Validate schema samples
+        run: |
+          set -euo pipefail
+          for f in schema/samples/valid/*.json; do
+            jsonschema-cli validate --offline schema/rule.schema.json -i "$f"
+          done
+          for f in schema/samples/invalid/*.json; do
+            set +e
+            jsonschema-cli validate --offline schema/rule.schema.json -i "$f"
+            status=$?
+            set -e
+            if [ "$status" -ne 1 ]; then
+              echo "Expected invalid sample $f to fail with exit code 1, got $status" >&2
+              exit 1
+            fi
+          done
 
       - name: Validate changed rule files
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          set -euo pipefail
           mapfile -t changed < <(git diff --name-only --diff-filter=AMR "${BASE_SHA}...${HEAD_SHA}" -- rules/)
           if [ "${#changed[@]}" -eq 0 ]; then
             echo "No added or modified files under rules/."
             exit 0
           fi
-          python3 scripts/validate_rules.py "${changed[@]}"
+          for f in "${changed[@]}"; do
+            if [[ ! "$f" =~ ^rules/(window|event)-[0-9a-f]{16}\.json$ ]]; then
+              echo "Invalid rule path: $f" >&2
+              exit 1
+            fi
+            size=$(wc -c < "$f")
+            if [ "$size" -gt 16384 ]; then
+              echo "Rule file too large ($size bytes): $f" >&2
+              exit 1
+            fi
+            jsonschema-cli validate --offline schema/rule.schema.json -i "$f"
+            kind=$(jq -r '.kind' "$f")
+            prefix=$([ "$kind" = "window" ] && echo "window" || echo "event")
+            digest=$(sha256sum "$f" | cut -c1-16)
+            expected="rules/${prefix}-${digest}.json"
+            if [ "$f" != "$expected" ]; then
+              echo "Filename hash mismatch for $f (expected $expected)" >&2
+              exit 1
+            fi
+          done

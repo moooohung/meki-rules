@@ -1,0 +1,12 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "   ",
+  "when": [
+    "출석"
+  ],
+  "purpose": "close",
+  "tap": {
+    "text": "닫기"
+  }
+}

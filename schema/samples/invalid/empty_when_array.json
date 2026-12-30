@@ -1,0 +1,10 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "공지",
+  "when": [],
+  "purpose": "close",
+  "tap": {
+    "text": "닫기"
+  }
+}

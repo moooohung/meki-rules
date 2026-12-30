@@ -1,0 +1,12 @@
+{
+  "kind": "window",
+  "schema": 1,
+  "name": "상점",
+  "when": [
+    "구매"
+  ],
+  "purpose": "buy",
+  "tap": {
+    "text": "구매"
+  }
+}
