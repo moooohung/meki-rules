@@ -1,0 +1,6 @@
+{
+  "kind": "event_button",
+  "schema": 1,
+  "event": "월간출석이벤트",
+  "button": "회원권보상받기"
+}
