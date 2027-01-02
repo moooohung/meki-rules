@@ -129,7 +129,7 @@
         "name": { "$ref": "#/$defs/nonEmptyText" },
         "start": {
           "oneOf": [
-            { "enum": ["field", "window"] },
+            { "enum": ["field", "window", "loop"] },
             {
               "type": "object",
               "additionalProperties": false,
