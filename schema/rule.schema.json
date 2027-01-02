@@ -46,6 +46,44 @@
           }
         }
       ]
+    },
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        { "type": "integer", "minimum": 0, "maximum": 1280 },
+        { "type": "integer", "minimum": 0, "maximum": 720 }
+      ],
+      "items": false
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when", "tap"],
+      "properties": {
+        "when": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/nonEmptyText" }
+        },
+        "tap": {
+          "oneOf": [
+            { "$ref": "#/$defs/tap" },
+            { "const": "frame" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["button"],
+              "properties": {
+                "button": { "$ref": "#/$defs/point" }
+              }
+            }
+          ]
+        },
+        "at": { "$ref": "#/$defs/point" }
+      }
     }
   },
   "oneOf": [
@@ -79,6 +117,35 @@
         "schema": { "type": "integer", "const": 1 },
         "event": { "$ref": "#/$defs/nonEmptyText" },
         "button": { "$ref": "#/$defs/nonEmptyText" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema", "name", "start", "moves"],
+      "properties": {
+        "kind": { "const": "guest" },
+        "schema": { "type": "integer", "const": 1 },
+        "name": { "$ref": "#/$defs/nonEmptyText" },
+        "start": {
+          "oneOf": [
+            { "enum": ["field", "window", "loop"] },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["quest"],
+              "properties": {
+                "quest": { "$ref": "#/$defs/nonEmptyText" }
+              }
+            }
+          ]
+        },
+        "moves": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/move" }
+        }
       }
     }
   ]

@@ -1,0 +1,9 @@
+{
+  "kind": "guest",
+  "schema": 1,
+  "name": "월드보스 도전하기",
+  "start": {
+    "quest": "월드보스도전하기"
+  },
+  "moves": []
+}
