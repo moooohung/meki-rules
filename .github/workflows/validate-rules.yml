@@ -54,7 +54,7 @@ jobs:
             exit 0
           fi
           for f in "${changed[@]}"; do
-            if [[ ! "$f" =~ ^rules/(window|event)-[0-9a-f]{16}\.json$ ]]; then
+            if [[ ! "$f" =~ ^rules/(window|event|guest)-[0-9a-f]{16}\.json$ ]]; then
               echo "Invalid rule path: $f" >&2
               exit 1
             fi
@@ -65,7 +65,7 @@ jobs:
             fi
             jsonschema-cli validate --offline schema/rule.schema.json -i "$f"
             kind=$(jq -r '.kind' "$f")
-            prefix=$([ "$kind" = "window" ] && echo "window" || echo "event")
+            prefix=${kind%%_*}
             digest=$(sha256sum "$f" | cut -c1-16)
             expected="rules/${prefix}-${digest}.json"
             if [ "$f" != "$expected" ]; then
